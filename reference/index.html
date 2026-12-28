@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凌晨四点的面包房 · 第一炉</title>
+<style>
+:root{--milk:#fff7df;--ink:#41251b;--red:#af381c;--line:#d5b890;--dim:#705442}
+*{box-sizing:border-box}
+body{margin:0;background:var(--milk);color:var(--ink);font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+main{width:min(908px,92%);margin:auto;padding:16px 0 10px}
+header,nav,footer,.brand,.step,.badge{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:2px solid;padding-bottom:13px;gap:8px}
+.brand{gap:12px}
+h1{font:700 clamp(20px,3.2vw,32px)/1.3 "STSong","SimSun",serif;letter-spacing:.03em;margin:0}
+small,.tag,footer{font:600 12px/1.5 "Consolas",monospace;letter-spacing:.08em}
+.tag{color:var(--red);border:1px solid;border-radius:30px;padding:6px 15px}
+.hero{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:16px;padding:16px 2% 12px}
+time{display:block;font:normal clamp(72px,9.5vw,117px)/1 Georgia,serif;letter-spacing:-.038em;font-variant-numeric:tabular-nums;color:var(--red)}
+.step{justify-content:start;gap:16px;margin-top:10px}
+h2{font:700 28px/1.4 "SimSun",serif;margin:0}
+#period{font:600 15px/1.55 Consolas,monospace;border-left:1px solid;padding-left:15px}
+p{max-width:26em;min-height:3.4em;margin:10px 0 0;line-height:1.7;color:var(--dim)}
+figure{margin:0;position:relative}
+figure svg,#axis{display:block;width:100%;height:auto}
+#art g[hidden]{display:none}
+#art{color:var(--ink)}
+.rail{border-block:1px solid var(--line);padding:12px 0 5px}
+.caption{display:flex;justify-content:space-between;align-items:baseline;margin:0 2%;color:var(--dim);font-size:14px}
+output{font:700 16px Consolas,monospace;color:var(--red)}
+.control{position:relative;touch-action:pan-y;cursor:pointer}
+#axis{overflow:visible;user-select:none}
+text{fill:var(--ink);font:bold 16px "Microsoft YaHei",sans-serif;text-anchor:middle}
+.active text{fill:var(--red)}
+#slider{position:absolute;inset:calc(50% - 22px) 0 auto 0;width:100%;height:44px;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+.control:focus-within{outline:2px dashed var(--red);outline-offset:2px}
+nav{gap:12px;padding:15px 0}
+button{border:1.5px solid var(--ink);color:var(--ink);background:transparent;border-radius:30px;font-weight:600;line-height:1.3;font-family:inherit;font-size:16px;padding:10px 25px;min-height:46px;cursor:pointer}
+button:not(:disabled):hover{background:var(--ink);color:var(--milk)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#next{background:var(--red);color:var(--milk);border-color:var(--red)}
+#next:hover:not(:disabled){background:var(--ink)}
+#play{border:0;font-size:14px}
+footer{font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:650px){
+main{padding-top:14px;width:92%}.brand{gap:6px}.brand svg{width:30px}.tag{font-size:11px;padding:5px 9px}
+.hero{display:flex;flex-direction:column-reverse;padding:6px 0 10px;gap:0}
+figure{width:min(90%,330px)}.readout{width:100%;display:grid;align-items:center;grid-template-columns:1fr 1fr;column-gap:7px}
+time{font-size:clamp(52px,16vw,76px)}.step{display:block;margin:0;text-align:right}h2{font-size:25px}
+#period{border:0;font-size:12px;padding:0}p{max-width:none;grid-column:1/-1;margin-top:7px;font-size:15px}
+text{font-size:25px}.rail{padding:12px 0 6px}.caption{font-size:12px;margin:0}output{font-size:14px}
+nav{gap:4px;padding:12px 0}button{font-size:14px;padding:10px 12px}#play{padding:8px 4px}footer{font-size:10px;letter-spacing:.02em}
+}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 46 40" width="42" aria-hidden="true"><path d="M1 24A22 22 0 0 1 45 24Q44 35 35 36H11Q1 36 1 24" fill="#af381c"/><path stroke="#fff7df" stroke-width="3" stroke-linecap="round" d="M12 16l6 7m2-11 7 8m2-9 6 7"/></svg><h1>凌晨四点的面包房</h1></div><span class="tag">开放日 · 01</span></header>
+<section class="hero">
+<div class="readout"><time id="clock">04:00</time><div class="step"><h2 id="title">和面</h2><span id="period"></span></div><p id="story"></p></div>
+<figure><svg id="art" viewBox="0 0 420 266" role="img" aria-label="烘焙工序插画">
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path stroke="#41251b" d="M0 0V6"/></pattern>
+<g id="bowl"><path fill="#b53e20" d="M88 128Q97 211 185 216H235Q319 209 332 128Z"/><path d="M103 158Q210 182 318 158M112 176Q210 199 308 176" stroke="#fff7df"/><ellipse cx="210" cy="128" rx="122" ry="27" fill="#fff7df"/><path fill="url(#hatch)" stroke="none" d="M90 132Q120 205 213 216Q102 219 90 132"/></g>
+<g id="loaf"><path fill="#ec9e46" d="M-109 14C-116 -29 -69 -53 -5 -53S106 -30 109 6Q113 41 42 48Q-99 59 -109 14Z"/><path fill="#ac401e" d="M-108 13Q-79 43 17 33T108 8Q110 46 21 50T-108 13Z"/><path fill="#fff1bf" d="M-75 8Q-68 -24 -33 -44Q-39 -12 -75 8ZM-20 16Q-18 -25 26 -46Q21 -10 -20 16ZM36 12Q41 -18 73 -32Q70 -3 36 12Z"/><path d="M-83 20l6 2m10 1 5 2M20 -8l5 -4M75 10l4 -3M-93 -6l4 -4" stroke-width="2"/></g>
+</defs>
+<path d="M53 220V161A157 144 0 0 1 367 161V220Z" fill="#f5dca8"/>
+<g stroke="#af381c" stroke-width="2" fill="none"><path d="M64 220V161A146 133 0 0 1 356 161V220M23 221H397M72 230H142M288 230H366"/></g>
+<ellipse cx="210" cy="216" rx="150" ry="8" fill="#41251b" opacity=".16"/>
+<g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff7df">
+<g data-i="0"><use href="#bowl"/><path fill="#f9c976" d="M103 137Q111 107 161 116Q181 87 216 111Q258 104 269 122Q312 119 315 140Q216 171 103 137Z"/><path fill="#c06b30" d="M193 134L288 40Q301 31 308 44L226 137"/><path d="M164 140Q197 123 230 140M133 90L118 80M165 80L161 61M192 75L200 61"/><circle cx="135" cy="54" r="4"/><circle cx="281" cy="92" r="3"/></g>
+<g data-i="1"><use href="#bowl"/><path fill="#ffd882" d="M105 137C115 41 291 30 314 137Q228 168 105 137Z"/><path d="M157 90Q177 74 209 74M137 65l-7 -12M206 49V33M270 63l11 -15"/><circle cx="200" cy="114" r="7"/><circle cx="179" cy="127" r="3"/><circle cx="254" cy="98" r="5"/></g>
+<g data-i="2"><path fill="#b84222" d="M78 122H335L369 208H45Z"/><path fill="#ffe8b0" d="M86 132H326L352 195H63Z"/><path fill="#f6b854" d="M112 152Q129 93 199 110Q235 72 300 126Q338 182 232 180T112 152Z"/><path d="M133 141C163 106 260 184 293 133M155 91L130 67M264 82L293 55M129 67l4 17M129 67l18 2M293 55l-3 17M293 55l-16 3"/></g>
+<g data-i="3"><path fill="#ac401e" d="M48 190L91 96H330L370 190L361 211H58Z"/><path fill="#ffd589" d="M77 177Q67 105 144 116Q150 75 214 83Q259 77 278 119Q340 113 343 177Q212 200 77 177Z"/><path d="M144 116Q165 139 158 179M278 119Q253 146 264 177M208 67V42M199 50L208 41L218 51"/></g>
+<g data-i="4"><path fill="#b64020" d="M73 64H347V211H73Z"/><rect x="90" y="78" width="240" height="112" rx="20" fill="#44241b"/><use href="#loaf" transform="translate(210 142) scale(.82)"/><path stroke="#fff7df" d="M110 181H310M123 95q12 -14 24 0t24 0t24 0t24 0t24 0t24 0t24 0"/></g>
+<g data-i="5"><path d="M54 198H366M85 207H337M110 213H305"/><use href="#loaf" transform="translate(210 142) scale(1.15)"/><path d="M160 68q-16 -10 0 -24M211 61q-18 -10 0 -28M262 64q-15 -12 0 -22"/></g></g>
+<text id="plate" x="210" y="253" style="font:600 13px monospace;letter-spacing:3px"></text></svg></figure>
+</section><section class="rail" aria-label="工序时间轴">
+<div class="caption"><span>拖动时间轴，或用 ← → 逐分查看</span><output id="count" for="slider"></output></div>
+<div class="control" id="control">
+<svg id="axis" viewBox="0 0 720 160" aria-label="五道工序及出炉时刻" role="img">
+<path d="M45 80H675" stroke="#d5b890" stroke-width="5" stroke-linecap="round"/>
+<line id="track" x1="45" y1="80" x2="45" y2="80" stroke="#af381c" stroke-width="5"/>
+<g id="points"></g><circle id="head" cx="45" cy="80" r="12" fill="#af381c" stroke="#fff7df" stroke-width="4"/></svg>
+<input type="range" aria-label="距和面开始的分钟数" min="0" max="180" step="1" value="0" id="slider"></div>
+</section>
+<nav aria-label="浏览工序"><button id="prev">← 上一步</button><button id="play" aria-pressed="false">▶ 播放</button><button id="next">下一步 →</button></nav>
+<footer><span>第一炉　04:00 — 07:00</span><span>模拟排班 · 全程 180 分钟</span></footer>
+</main>
+<script>
+'use strict';
+const stages=[
+  [
+    0,
+    "和面",
+    "把水慢慢拌进面粉，揉到松散的面絮抱成一团。"
+  ],
+  [
+    25,
+    "一发",
+    "盖上湿布，让面团安静地长大。细小的气泡正在撑开面筋。"
+  ],
+  [
+    95,
+    "整形",
+    "掌心轻压排气，两侧向里折，卷紧后把接缝收在底部。"
+  ],
+  [
+    120,
+    "醒发",
+    "把面团排进烤盘，留出间隙。等它再次变得蓬松。"
+  ],
+  [
+    160,
+    "烘烤",
+    "割口在热气里舒展，面包从浅金色慢慢烤成栗色。"
+  ],
+  [
+    180,
+    "出炉",
+    "第一炉面包出炉了。移到网架上，让余热和水汽慢慢散去。"
+  ]
+];
+const $=id=>document.getElementById(id),range=$('slider');
+const x=m=>45+3.5*m, pad=n=>String(n).padStart(2,'0');
+const clock=m=>pad(4+Math.floor(m/60))+':'+pad(m%60);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+$('points').innerHTML=stages.map(([m,label],i)=>{
+ const y=i%2?132:39;
+ return '<g transform="translate('+x(m)+' 0)"><path d="M0 80V'+(i%2?106:54)+'" stroke="#ae895f" stroke-width="1.5"/><circle cy="80" r="6"/><text y="'+y+'">'+label+'</text></g>';
+}).join('');
+let settle=0, minute=0, frame=0, timer=0, dragging=false;
+function paint(pos){
+ $('head').setAttribute('cx',pos);
+ $('track').setAttribute('x2',pos);
+}
+function render(value,animate=false){
+ minute=Math.max(0,Math.min(180,Math.round(value)));
+ const i=stages.findLastIndex(s=>s[0]<=minute),[start,label,story]=stages[i];
+ const end=stages[i+1]?.[0];
+ range.value=minute;
+ range.setAttribute('aria-valuetext',clock(minute)+' '+label+'，第 '+minute+' 分钟');
+ $('clock').textContent=clock(minute);
+ $('clock').dateTime=clock(minute);
+ $('title').textContent=label;
+ $('period').textContent=end?clock(start)+' – '+clock(end)+' · '+(end-start)+' 分':'第一炉完成';
+ $('story').textContent=story;
+ $('plate').textContent=minute===180?'FIRST LOAF':'STEP 0'+(i+1)+' / 05';
+ $('art').setAttribute('aria-label',label+'工序插画');
+ document.querySelectorAll('[data-i]').forEach((g,k)=>g.toggleAttribute('hidden',k!==i));
+ $('count').textContent=minute+' / 180 分钟';
+ $('prev').disabled=minute===0;
+ $('next').disabled=minute===180;
+ Array.from($('points').children).forEach((g,k)=>{
+  g.classList.toggle('active',k===i);
+  g.querySelector('circle').setAttribute('fill',stages[k][0]<=minute?'#af381c':'#76503b');
+ });
+ clearTimeout(settle);cancelAnimationFrame(frame);
+ const dest=x(minute),initial=+$('head').getAttribute('cx'),t0=performance.now();
+ if(!animate||motion.matches){paint(dest);return}
+ function glide(now){
+  const t=Math.min(1,Math.max(0,(now-t0)/300));
+  paint(initial+(dest-initial)*(1-(1-t)**3));
+  if(t<1) frame=requestAnimationFrame(glide);
+ }
+ frame=requestAnimationFrame(glide);
+ // Keep the endpoint correct even when background tabs suppress animation frames.
+ settle=setTimeout(()=>{cancelAnimationFrame(frame);paint(dest)},320);
+}
+function stop(){
+ clearInterval(timer);timer=0;
+ $('play').textContent=minute===180?'↻ 重播':'▶ 播放';
+ $('play').setAttribute('aria-pressed','false');
+}
+function seek(m,tween=false){render(m,tween);stop()}
+$('prev').onclick=()=>seek(stages.findLast(s=>s[0]<minute)?.[0]??0,true);
+$('next').onclick=()=>seek(stages.find(s=>s[0]>minute)?.[0]??180,true);
+range.oninput=()=>seek(Number(range.value));
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(minute===180)render(0);
+ $('play').textContent='Ⅱ 暂停';$('play').setAttribute('aria-pressed','true');
+ timer=setInterval(()=>{render(minute+1);if(minute===180)stop()},120);
+};
+const control=$('control');
+function point(e){
+ const box=$('axis').getBoundingClientRect();
+ seek(((e.clientX-box.left)*720/box.width-45)/3.5);
+}
+control.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ e.preventDefault();range.focus({preventScroll:true});
+ control.setPointerCapture(e.pointerId);dragging=true;point(e);
+});
+control.onpointermove=e=>{if(dragging&&e.isPrimary)point(e)};
+control.onlostpointercapture=()=>{dragging=false};
+render(0);
+
+</script>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第一炉 · 离线复核</title>
+<style>body{background:#fff7df;color:#41251b;font:16px/1.6 system-ui;margin:24px}pre{white-space:pre-wrap}iframe{border:0;display:block}</style>
+<h1>第一炉 · 离线复核</h1><p>选择同一份交付中的 reference/index.html，在本机复核。只选择可信的本题文件。测试结束后可在下方操作预览。</p>
+<input type="file" accept=".html" id="pick"><pre id="log">等待选择文件</pre><div id="screens"></div>
+<script>
+const log=document.getElementById('log');
+const record=v=>log.textContent+=v+'\n';
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function run(source){
+ document.getElementById('pick').disabled=true;
+ log.textContent='';
+ try{
+ for(const [w,h] of [[390,844],[1280,720]]){
+  const box=document.createElement('iframe');
+  box.width=w;box.height=h;
+  const loaded=new Promise(resolve=>box.onload=resolve);
+  box.srcdoc=source;document.getElementById('screens').append(box);await loaded;
+  const d=box.contentDocument,by=id=>d.getElementById(id),read=id=>by(id).textContent;
+  let checks=0;
+  function ok(value,label){if(!value)throw Error(w+' / '+label);checks++}
+  function input(n){by('slider').value=n;by('slider').dispatchEvent(new Event('input',{bubbles:true}))}
+  function verify(n){
+   const phase=n<25?'和面':n<95?'一发':n<120?'整形':n<160?'醒发':n<180?'烘烤':'出炉';
+   const time=new Date((240+n)*60000).toISOString().slice(11,16);
+   const abscissa=45+n*630/180;
+   ok(read('clock')===time&&read('title')===phase,'phase '+n);
+   ok(read('count')===n+' / 180 分钟'&&+by('slider').value===n,'counter '+n);
+   ok(by('prev').disabled===(n===0)&&by('next').disabled===(n===180),'edge '+n);
+   const cx=+by('head').getAttribute('cx'),tx=+by('track').getAttribute('x2');
+   ok(Math.abs(cx-abscissa)<=1&&Math.abs(cx-tx)<.01,'x '+n);
+   ok(d.querySelectorAll('g[data-i]:not([hidden])').length===1,'scene '+n);
+   ok(d.documentElement.scrollWidth<=w,'width '+n);
+   if([0,24,25,94,95,119,120,159,160,179,180].includes(n))record([w,n,read('clock'),phase,cx,tx].join(' | '));
+  }
+  verify(0);
+  for(let n=0;n<=180;n++){input(n);verify(n)}
+  const labels=[...d.querySelectorAll('#points text')].map(el=>el.getBoundingClientRect());
+  ok(labels.length===6,'labels');
+  labels.forEach((a,i)=>{
+   ok(a.left>=0&&a.right<=w,'visible '+i);
+   for(const b of labels.slice(i+1))ok(a.right<=b.left||a.left>=b.right||a.top>=b.bottom||a.bottom<=b.top,'overlap');
+  });
+  for(const [n,btn,target] of [[180,'prev',160],[94,'next',95],[95,'prev',25],[25,'next',95],[160,'next',180],[180,'next',180],[0,'prev',0]]){
+   input(n);by(btn).click();await wait(420);verify(target);
+  }
+  input(179);by('play').click();await wait(290);verify(180);ok(by('play').getAttribute('aria-pressed')==='false','auto stop');
+  by('play').click();by('play').click();verify(0);
+  record('PASS '+w+'x'+h+' / '+checks);
+ }
+ record('ALL PASS');
+ }catch(e){record('FAIL '+e.message)}
+ finally{document.getElementById('pick').disabled=false}
+}
+document.getElementById('pick').onchange=async e=>{if(e.target.files[0])await run(await e.target.files[0].text())};
+</script></html>

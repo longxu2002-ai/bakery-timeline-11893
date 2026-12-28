@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>凌晨四点 · 烘焙时间线</title>
+<style>
+body{margin:0;color:#442818;background:#f8ecd5;font:16px system-ui}main{margin:6vh auto;width:min(90%,760px)}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:2px solid;margin-bottom:22px}h1{font:600 clamp(25px,5vw,42px) serif}small{font:14px monospace;color:#945020}time{font:clamp(54px,11vw,112px) Georgia;letter-spacing:-.04em}h2{font:600 clamp(25px,5vw,42px) serif}svg{width:100%;display:block}#head,#track{transition:transform .55s ease}#track{transform-origin:45px 85px}text{font:bold 22px system-ui;fill:#693c25}@media(prefers-reduced-motion:reduce){#head,#track{transition:none}}button{font:inherit;background:#562d1c;color:#fff3d9;border:0;padding:12px 18px;border-radius:3px;cursor:pointer}button:disabled{opacity:.4}input{width:100%;accent-color:#b4471a}p{line-height:1.8;min-height:60px}section{background:#f0d9b3;border-radius:120px;padding:0 8%;margin-top:24px}
+</style>
+<main><header><h1>凌晨四点的面包房</h1><small>BAKE / 05</small></header><section aria-live="polite"><time></time><h2></h2></section>
+<svg viewBox="0 0 720 157" role="img" aria-label="从和面到出炉的五道工序时间轴"><path d="M45 85H675" stroke="#d7b48f" stroke-width="5"/><path id="track" d="M45 85H675" stroke="#bf501e" stroke-width="5"/><g id="dots"></g><g id="head"><circle r="14" fill="#c44e1b" stroke="#fff6dd" stroke-width="4"/></g></svg>
+<input aria-label="距开始的分钟数" type="range" value="0" min="0" max="180"><p></p><nav><button id="prev">上一步</button><output></output><button id="next">下一步</button></nav></main>
+<script>
+const $=s=>document.querySelector(s);
+const steps=[[0,'和面','记录面团的初始状态。'],[25,'一发','面团缓慢膨胀，观察体积变化。'],[95,'整形','轻压排气，将面团卷成椭圆。'],[120,'醒发','烤盘上最后静置，等待入炉。'],[160,'烘烤','观察外皮上色和割口展开。']];
+const x=m=>45+3.5*m;
+$('#dots').innerHTML=steps.map(([m,name],i)=>'<circle cx="'+x(m)+'" cy="85" r="7" fill="#552d1e"/><text text-anchor="middle" x="'+x(m)+'" y="'+(i%2?137:42)+'">'+name+'</text>').join('');
+function render(n){let i=steps.findLastIndex(s=>s[0]<=n);$('input').value=n;$('time').textContent=String(4+Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');$('h2').textContent=n===180?'出炉':steps[i][1];$('p').textContent=n===180?'07:00 第一炉面包送上货架。':steps[i][2];$('output').textContent=n+' / 180 分钟';$('#head').style.transform='translate('+x(n)+'px,85px)';$('#track').style.transform='scaleX('+n/180+')';$('#prev').disabled=n===0;$('#next').disabled=n===180}
+$('input').oninput=e=>render(+e.target.value);$('#prev').onclick=()=>render(steps.findLast(s=>s[0]<+$('input').value)?.[0]??0);$('#next').onclick=()=>render(steps.find(s=>s[0]>+$('input').value)?.[0]??180);render(0)
+</script></html>
